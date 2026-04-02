@@ -41,3 +41,107 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Resume</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f5f5f5}
+header{background:#1f2d3d;color:white;padding:15px}
+nav{background:white;padding:10px}
+nav button{margin:5px;padding:8px 15px;border:none;background:#1f2d3d;color:white;cursor:pointer}
+
+.page{display:none;padding:20px}
+.active{display:block}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+
+.card{background:white;padding:15px;box-shadow:0 0 10px rgba(0,0,0,0.1)}
+
+.badge{padding:5px 10px;color:white;font-size:12px}
+.free{background:green}
+.paid{background:red}
+
+input,textarea{width:100%;padding:10px;margin:5px 0}
+
+button.use{width:100%;padding:10px;margin-top:5px}
+
+.resume{background:white;padding:20px;margin-top:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Create Resume</h2>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('templates')">Templates</button>
+<button onclick="showPage('builder')">Resume Builder</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<h2>Welcome to Create Resume</h2>
+<p>Create professional resumes for all countries.</p>
+</div>
+
+<!-- TEMPLATES -->
+<div id="templates" class="page">
+<h2>Templates</h2>
+
+<div class="grid">
+
+<div class="card">
+<span class="badge free">FREE</span>
+<h3>Professional Resume</h3>
+<button class="use" onclick="showPage('builder')">Use Template</button>
+</div>
+
+<div class="card">
+<span class="badge paid">PAID</span>
+<h3>Modern Resume</h3>
+<button class="use" onclick="showPage('builder')">Use Template</button>
+</div>
+
+</div>
+</div>
+
+<!-- BUILDER -->
+<div id="builder" class="page">
+<h2>Resume Builder</h2>
+
+<input id="name" placeholder="Full Name">
+<input id="title" placeholder="Job Title">
+<textarea id="skills" placeholder="Skills"></textarea>
+
+<button onclick="generate()">Generate Resume</button>
+
+<div class="resume">
+<h2 id="rname"></h2>
+<h4 id="rtitle"></h4>
+<p id="rskills"></p>
+</div>
+
+</div>
+
+<script>
+function showPage(page){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(page).classList.add('active');
+}
+
+function generate(){
+rname.innerText=name.value;
+rtitle.innerText=title.value;
+rskills.innerText=skills.value;
+}
+</script>
+
+</body>
+</html>
